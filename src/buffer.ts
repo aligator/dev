@@ -10,7 +10,9 @@ export default class Buffer {
         this.buffer = new PlainJSXElement("")
     }
 
-    write(...values: (PlainJSXElement | PlainJSXElement[] | string | Error)[]): void {
+    write(
+        ...values: (PlainJSXElement | PlainJSXElement[] | string | Error)[]
+    ): void {
         const printAll = (
             ...data: (PlainJSXElement | PlainJSXElement[] | string | Error)[]
         ) => {

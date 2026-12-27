@@ -49,7 +49,11 @@ As the website consists of just a virtual terminal, you can type `help`.
 ## GoSlice
 I also experiment a bit with Golang to webassembly. That's why it is possible to run
 [GoSlice](https://github.com/aligator/goslice) in your browser. Just call `goslice gopher.stl`
-Note that the repo includes a pre-built webassembly version. If you compile it with `yarn build:go` you have to make sure that the file `public/js/wasm_exec.js` matches your used Go version. You can get it from [here (use a matching branch)](https://github.com/golang/go/blob/master/misc/wasm/wasm_exec.js)
+It also accepts the URL of an stl file, as long as the server of that file allows cross-origin requests (CORS).  
+Note that the repo includes a pre-built webassembly version. If you compile it with `yarn build:go` you have to make sure that the file `public/js/wasm_exec.js` matches your used Go version. You can get it from [here (use a matching tag)](https://github.com/golang/go/blob/go1.27.5/lib/wasm/wasm_exec.js) or from `$(go env GOROOT)/lib/wasm`. The current one was built using Go 1.27.5.
+
+## Docker image
+Every push to `main` publishes `ghcr.io/aligator/dev`. Tags starting with `v` publish an image with the same tag.
 
 # Related
 My other projects which are used on this page:  

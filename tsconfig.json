@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
       "outDir": "./dist/",
-      "moduleResolution": "node",
+      "moduleResolution": "bundler",
       "noImplicitAny": true,
       "allowSyntheticDefaultImports": true,
       "sourceMap": true,
@@ -13,9 +13,11 @@
       "jsxFactory": "PlainJSX.createElement",
       "jsxFragmentFactory": "PlainJSX.Fragment",
       "strict": true,
+      "skipLibCheck": true,
   },
   
   "include": [
-      "src"
-, "public/js/wasm_exec.js"  ]
+      "src",
+      "public/js/wasm_exec.js"
+  ]
 }
