@@ -2,10 +2,8 @@ package wasm
 
 import (
 	"bytes"
-	"io/ioutil"
+	"io"
 	"net/http"
-	"net/url"
-	"strings"
 
 	"github.com/aligator/goslice/data"
 	"github.com/hschendel/stl"
@@ -111,11 +109,6 @@ func (r Reader) Read(filename string) (data.Model, error) {
 	go func() {
 		defer close(finishedSig)
 
-		if strings.HasPrefix(filename, "http://") || strings.HasPrefix(filename, "https://") {
-			// ToDo: make configurable
-			filename = "https://cors.aligator.dev?target=" + url.QueryEscape(filename)
-		}
-
 		req, err := http.NewRequest("GET", filename, nil)
 		req.Header.Add("js.fetch:credentials", "omit")
 		if err != nil {
@@ -132,7 +125,7 @@ func (r Reader) Read(filename string) (data.Model, error) {
 		defer res.Body.Close()
 
 		// handle the response
-		file, err := ioutil.ReadAll(res.Body)
+		file, err := io.ReadAll(res.Body)
 		if err != nil {
 			errRes = err
 			return

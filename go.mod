@@ -1,11 +1,11 @@
 module github.com/dev
 
-go 1.20
+go 1.27
 
 require (
 	github.com/aligator/goslice v0.5.0
-	github.com/hschendel/stl v1.0.4
-	github.com/spf13/pflag v1.0.5
+	github.com/hschendel/stl v1.0.5
+	github.com/spf13/pflag v1.1.0
 )
 
 require (

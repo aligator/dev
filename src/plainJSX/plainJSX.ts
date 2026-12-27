@@ -123,8 +123,10 @@ export const createElement: CreateElementType = (
     return new PlainJSXElement(name, props, ...children)
 }
 
-export const Fragment = (...children: Child[]): PlainJSXElement =>
-    createElement("", undefined, ...children)
+export const Fragment = (
+    props?: object | null,
+    children: Child[] = []
+): PlainJSXElement => createElement("", { ...props }, ...children)
 
 // eslint-disable-next-line @typescript-eslint/no-namespace
 export namespace JSX {

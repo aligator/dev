@@ -38,7 +38,7 @@ export default class Help extends Program {
                 <a target="_blank" href="https://github.com/aligator/goslice">
                     GoSlice
                 </a>
-                {` running as webassembly inside the browser. Modified to accept URLs to stl files directly. Example file 'gopher.stl' is always available.
+                {` running as webassembly inside the browser. Modified to accept URLs to stl files directly. The server of the stl file has to allow cross-origin requests (CORS). Example file 'gopher.stl' is always available.
 `}
                 <a href="#gcode" onclick={runOnClick(ctx, "gcode")}>
                     gcode

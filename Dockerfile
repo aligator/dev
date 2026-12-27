@@ -1,11 +1,12 @@
-FROM node:lts-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
-COPY ./ /app
-RUN yarn install --immutable 
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile
+COPY ./ ./
 RUN yarn build
 
-FROM caddy:latest
+FROM caddy:2-alpine
 WORKDIR /srv
 COPY --from=builder /app/dist .
 
